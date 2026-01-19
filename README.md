@@ -11,18 +11,18 @@ A lightweight, single-file Flask application for file management and system moni
 ## Installation on Ubuntu VPS
 
 1.  **Clone or Copy** this repository to your VPS.
+
+    First, ensure Git is installed:
     ```bash
-    git clone <your-repo-url>
+    sudo apt update
+    sudo apt install git -y
+    ```
+
+    Then clone the repository:
+    ```bash
+    git clone https://github.com/acewhole1996/filemanager.git
     cd filemanager
     ```
-    *Or just upload the files using SCP or SFTP (e.g., FileZilla).*
-
-    **Using SFTP (Recommended for Windows/Mac)**
-    1.  Download [FileZilla Client](https://filezilla-project.org/) (not Server).
-    2.  Host: `sftp://<YOUR_VPS_IP>`
-    3.  User: `root` (or your username) and Password.
-    4.  Drag and drop the `filemanager` folder to your VPS.
-
 2.  **Run the Setup Script**
     Make sure you are in the directory containing `home.py` and `setup.sh`.
     ```bash
@@ -40,7 +40,9 @@ A lightweight, single-file Flask application for file management and system moni
     Open your browser and navigate to:
     `http://<YOUR_VPS_IP>:5000`
 
-## Managing the Service
+## Auto-start & Service Management
+
+The `setup.sh` script automatically creates and enables a systemd service, so the app **will start automatically on boot**.
 
 - **Check Status**: `sudo systemctl status higanti-monitor`
 - **Restart**: `sudo systemctl restart higanti-monitor`

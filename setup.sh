@@ -14,9 +14,10 @@ echo "🚀 Starting installation for $SERVICE_NAME..."
 # but we need sudo for apt and systemd.
 # It is best to run this script as the user who will own the app, with sudo privileges.
 
+# If running as root (common on some VPS), warn but proceed.
 if [ "$EUID" -eq 0 ]; then
-  echo "Please run this script as your normal user (with sudo access), not as root."
-  exit 1
+  echo "⚠️  Running as root. This is okay for a VPS, but typically it is safer to run as a non-root user."
+  USER_NAME="root"
 fi
 
 echo "📦 Installing system dependencies..."
@@ -64,6 +65,13 @@ Restart=always
 [Install]
 WantedBy=multi-user.target
 EOF
+
+# Ensure upload directory exists
+if [ ! -d "$APP_DIR/files" ]; then
+    mkdir -p "$APP_DIR/files"
+    chown $USER_NAME:$USER_NAME "$APP_DIR/files"
+    echo "📁 Created upload directory at $APP_DIR/files"
+fi
 
 echo "✅ Service file created at $SERVICE_FILE"
 
